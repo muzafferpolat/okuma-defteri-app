@@ -110,8 +110,9 @@ fun onGoogleSignInClicked(
                 onAuthError(context.getString(R.string.auth_failed))
             }
         } catch (e: GetCredentialCancellationException) {
-            Log.w(TAG, "Google Sign-In cancelled", e)
-            onAuthCancelled()
+            val detail = e.message?.takeIf { it.isNotBlank() } ?: "detay yok"
+            Log.w(TAG, "Google Sign-In cancelled: $detail", e)
+            onAuthError("İptal/Reddetme (${e.javaClass.simpleName}): $detail")
         } catch (e: NoCredentialException) {
             val causeMsg = e.cause?.message ?: e.message ?: "cause yok"
             Log.w(TAG, "NoCredentialException: $causeMsg", e)
