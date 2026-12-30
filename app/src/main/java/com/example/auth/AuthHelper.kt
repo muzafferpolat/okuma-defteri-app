@@ -9,9 +9,9 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.Firebase
@@ -114,9 +114,13 @@ fun onGoogleSignInClicked(
         onAuthError(context.getString(R.string.auth_missing_config))
         return
     }
-    val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
+    val googleIdOption = GetGoogleIdOption.Builder()
+        .setFilterByAuthorizedAccounts(false)
+        .setServerClientId(clientId)
+        .setAutoSelectEnabled(false)
+        .build()
     val request = GetCredentialRequest.Builder()
-        .addCredentialOption(signInOption)
+        .addCredentialOption(googleIdOption)
         .build()
     scope.launch {
         try {
@@ -132,6 +136,9 @@ fun onGoogleSignInClicked(
             } else {
                 onAuthError(context.getString(R.string.auth_failed))
             }
+        } catch (e: NoCredentialException) {
+            Log.w(TAG, "No Google credential available", e)
+            onAuthError("Cihazda seçilebilir Google hesabı bulunamadı: ${e.message ?: "tekrar deneyin"}")
         } catch (e: GetCredentialCancellationException) {
             Log.w(TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
             onAuthError("İptal/Reddetme: ${e.javaClass.simpleName} - ${e.message ?: "detay yok"}")
