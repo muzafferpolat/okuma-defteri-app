@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -57,7 +59,8 @@ import androidx.credentials.CredentialManager
 import coil.compose.AsyncImage
 import com.example.R
 import com.example.auth.attemptAutoSignIn
-import com.example.auth.onGoogleSignInClicked
+import com.example.auth.handleLegacyGoogleSignInResult
+import com.example.auth.launchLegacyGoogleSignIn
 
 @Composable
 fun AuthScreen(onAuthSuccess: () -> Unit) {
@@ -67,6 +70,28 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
 
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+
+    val googleSignInLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        handleLegacyGoogleSignInResult(
+            context = context,
+            data = result.data,
+            scope = scope,
+            onAuthSuccess = {
+                isLoading = false
+                onAuthSuccess()
+            },
+            onAuthError = { msg ->
+                isLoading = false
+                errorMessage = msg
+            },
+            onAuthCancelled = {
+                isLoading = false
+                errorMessage = context.getString(R.string.auth_cancelled)
+            }
+        )
+    }
 
     LaunchedEffect(Unit) {
         attemptAutoSignIn(
@@ -197,21 +222,12 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                     onClick = {
                         errorMessage = null
                         isLoading = true
-                        onGoogleSignInClicked(
+                        launchLegacyGoogleSignIn(
                             context = context,
-                            credentialManager = credentialManager,
-                            scope = scope,
-                            onAuthSuccess = {
-                                isLoading = false
-                                onAuthSuccess()
-                            },
-                            onAuthError = { msg ->
+                            launcher = googleSignInLauncher,
+                            onError = { msg ->
                                 isLoading = false
                                 errorMessage = msg
-                            },
-                            onAuthCancelled = {
-                                isLoading = false
-                                errorMessage = context.getString(R.string.auth_cancelled)
                             }
                         )
                     },
