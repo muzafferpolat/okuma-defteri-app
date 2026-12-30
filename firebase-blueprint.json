@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores parent/student reading report profile settings scoped to the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Optional child/student full name printed in reading reports."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": ["userId", "studentName", "createdAt", "updatedAt"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "A book record logged by a parent for their child's reading library.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the book read (1 to 150 characters)."
+        },
+        "pages": {
+          "type": "integer",
+          "description": "Number of pages read (1 to 50000)."
+        },
+        "readDate": {
+          "type": "string",
+          "format": "date",
+          "description": "ISO local date string (YYYY-MM-DD) when the book was finished."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional short note or reflection about the book (max 300 characters)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": ["userId", "title", "pages", "readDate", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Per-user profile storing student name preference for printed reading reports."
+    },
+    "/users/{userId}/books/{bookId}": {
+      "schema": {
+        "$ref": "#/entities/Book"
+      },
+      "description": "Books logged under the authenticated user's personal child reading library."
+    }
+  }
+}

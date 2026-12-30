@@ -1,0 +1,6 @@
+{
+  "name": "Okuma Defteri",
+  "description": "Çocuğunuzun okuduğu kitapları kaydedin, düzenleyin ve veli imzalı PDF veya yazdırılabilir okuma raporu alın.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

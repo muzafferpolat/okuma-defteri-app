@@ -1,0 +1,149 @@
+<resources>
+    <string name="app_name">Okuma Defteri</string>
+    <string name="app_tagline">Çocuğunuzun okuduğu kitapları kaydedin, gelişimini takip edin ve veli imzalı okuma raporu alın.</string>
+
+    <!-- Navigation -->
+    <string name="nav_library">Kitaplık</string>
+    <string name="nav_report">Rapor</string>
+    <string name="nav_update">Güncelleme</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Okuma Defteri</string>
+    <string name="auth_subtitle">Her kitap yeni bir dünya. Okuma listesi güvenle saklanır, istediğiniz zaman veli imzalı PDF rapora dönüşür.</string>
+    <string name="auth_feature_log">Kitap adı, sayfa sayısı ve tarihi kolayca kaydedin</string>
+    <string name="auth_feature_report">Tarih aralığına göre toplam sayfa ve veli imzalı çıktı alın</string>
+    <string name="auth_feature_sync">Kayıtlarınız Google hesabınızla güvenle yedeklenir</string>
+    <string name="auth_google_button">Google ile Giriş Yap</string>
+    <string name="auth_cancelled">Giriş işlemi iptal edildi. Devam etmek için tekrar deneyin.</string>
+    <string name="auth_failed">Giriş yapılamadı. Lütfen tekrar deneyin.</string>
+    <string name="auth_no_activity">Giriş ekranı başlatılamadı.</string>
+    <string name="auth_missing_config">Google giriş yapılandırması bulunamadı.</string>
+    <string name="auth_hero_cd">Güneşli kitaplıkta açık resimli çocuk kitabı ve ayraç illüstrasyonu</string>
+    <string name="sign_out">Çıkış Yap</string>
+    <string name="sign_out_title">Hesaptan Çıkış</string>
+    <string name="sign_out_message">Google hesabınızdan çıkış yapmak istediğinize emin misiniz?</string>
+
+    <!-- Library -->
+    <string name="library_greeting">Çocuk Kütüphanesi</string>
+    <string name="total_books_label">Okunan Kitap</string>
+    <string name="total_pages_label">Toplam Sayfa</string>
+    <string name="search_books_hint">Kitap adı veya not ara...</string>
+    <string name="clear_search_cd">Aramayı temizle</string>
+    <string name="add_book_fab">Kitap Ekle</string>
+    <string name="empty_library_title">İlk kitabı eklemeye hazır mısınız?</string>
+    <string name="empty_library_subtitle">Okunan ilk kitabı kaydedin, sayfa sayısını ve tarihini takip edin.</string>
+    <string name="empty_library_cd">Üst üste duran renkli çocuk kitapları ve açık hikaye kitabı illüstrasyonu</string>
+    <string name="empty_search_title">Aramanıza uygun kitap bulunamadı</string>
+    <string name="empty_search_subtitle">Farklı bir kelime deneyin veya arama filtresini temizleyin.</string>
+    <string name="pages_format">%1$d sayfa</string>
+    <string name="edit_book_cd">Kitabı düzelt</string>
+    <string name="delete_book_cd">Kitabı sil</string>
+    <string name="more_options_cd">Diğer seçenekler</string>
+
+    <!-- Backup -->
+    <string name="backup_export">Yedeği Dışa Aktar (JSON)</string>
+    <string name="backup_import">Yedekten Yükle (JSON)</string>
+    <string name="backup_export_success">Yedek dosyası kaydedildi.</string>
+    <string name="backup_export_error">Yedek kaydedilirken bir hata oluştu.</string>
+    <string name="backup_import_error">Seçilen dosya geçerli bir kitap yedeği değil.</string>
+    <string name="backup_import_empty">Dosyada içe aktarılacak geçerli kitap bulunamadı.</string>
+    <string name="backup_import_confirm_title">Yedek Yüklensin mi?</string>
+    <string name="backup_import_confirm_msg">Seçilen dosyadaki %1$d kitap mevcut listenize eklenecektir.</string>
+    <string name="backup_import_success">%1$d kitap başarıyla yüklendi.</string>
+    <string name="backup_import_button">Yükle</string>
+
+    <!-- Editor Sheet -->
+    <string name="editor_add_title">Yeni Kitap Ekle</string>
+    <string name="editor_edit_title">Kitap Bilgilerini Düzelt</string>
+    <string name="field_book_title">Kitabın Adı</string>
+    <string name="field_book_title_hint">Örn: Küçük Prens</string>
+    <string name="field_pages">Sayfa Sayısı</string>
+    <string name="field_pages_hint">Örn: 112</string>
+    <string name="field_read_date">Okunduğu Tarih</string>
+    <string name="field_notes">Kısa Not (İsteğe bağlı)</string>
+    <string name="field_notes_hint">Örn: Çok severek okudu</string>
+    <string name="pick_date_cd">Tarih seç</string>
+    <string name="save_button">Kaydet</string>
+    <string name="save_changes_button">Değişiklikleri Kaydet</string>
+    <string name="cancel_button">İptal</string>
+    <string name="delete_button">Sil</string>
+    <string name="validation_title_required">Lütfen kitabın adını girin (1-150 karakter).</string>
+    <string name="validation_pages_invalid">Lütfen 1 ile 50.000 arasında geçerli bir sayfa sayısı girin.</string>
+    <string name="validation_notes_too_long">Not en fazla 300 karakter olabilir.</string>
+    <string name="delete_confirm_title">Kitabı Sil</string>
+    <string name="delete_confirm_message">\"%1$s\" adlı kitabı listeden silmek istediğinize emin misiniz?</string>
+
+    <!-- Report -->
+    <string name="report_screen_title">Okuma Raporu</string>
+    <string name="report_screen_subtitle">Tarih aralığını seçin, önizleyin ve veli imzalı PDF veya çıktı alın.</string>
+    <string name="report_scope_label">Rapor Kapsamı</string>
+    <string name="report_scope_all">Tüm Kitaplar</string>
+    <string name="report_scope_range">Tarih Aralığı</string>
+    <string name="report_student_label">Öğrenci Adı Soyadı</string>
+    <string name="report_student_hint">Raporda görünecek isim (isteğe bağlı)</string>
+    <string name="report_start_date">Başlangıç</string>
+    <string name="report_end_date">Bitiş</string>
+    <string name="report_sort_label">Sıralama</string>
+    <string name="report_sort_asc">Eskiden Yeniye</string>
+    <string name="report_sort_desc">Yeniden Eskiye</string>
+    <string name="report_print_button">Raporu Yazdır / PDF Kaydet</string>
+    <string name="report_invalid_range">Başlangıç tarihi bitiş tarihinden sonra olamaz.</string>
+    <string name="report_empty_message">Seçilen kritere uygun kayıtlı kitap bulunamadı.</string>
+    <string name="report_doc_title">KİTAP OKUMA RAPORU</string>
+    <string name="report_col_no">#</string>
+    <string name="report_col_title">Kitabın Adı</string>
+    <string name="report_col_date">Tarih</string>
+    <string name="report_col_pages">Sayfa</string>
+    <string name="report_col_signature">Veli İmzası</string>
+    <string name="report_total_books">Toplam Kitap: %1$d</string>
+    <string name="report_total_pages_short">%1$d sayfa</string>
+    <string name="report_student_saved">Öğrenci adı kaydedildi.</string>
+    <string name="report_period_all">Baştan Sona Tüm Kitaplar</string>
+    <string name="report_no_books_toast">Rapor almak için önce en az bir kitap eklemelisiniz.</string>
+    <string name="report_preview_heading">Çıktı Önizleme</string>
+    <string name="report_print_job_name">Kitap_Okuma_Raporu</string>
+    <string name="report_meta_student">Öğrenci: %1$s</string>
+    <string name="report_meta_date">Rapor Tarihi: %1$s</string>
+    <string name="report_meta_period">Dönem: %1$s</string>
+    <string name="report_print_error">Yazdırma ekranı açılamadı.</string>
+
+    <!-- Errors / Status -->
+    <string name="loading_label">Kitaplık yükleniyor…</string>
+    <string name="error_generic">Bir hata oluştu. Lütfen tekrar deneyin.</string>
+    <string name="error_save_book">Kitap kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="error_update_book">Kitap güncellenemedi. Lütfen tekrar deneyin.</string>
+    <string name="error_delete_book">Kitap silinemedi. Lütfen tekrar deneyin.</string>
+    <string name="book_added_msg">Kitap listeye eklendi.</string>
+    <string name="book_updated_msg">Kitap bilgileri güncellendi.</string>
+    <string name="book_deleted_msg">Kitap listeden silindi.</string>
+    <string name="retry_button">Tekrar Dene</string>
+    <string name="ok_button">Tamam</string>
+    <string name="save_student_cd">Öğrenci adını kaydet</string>
+
+    <!-- Updates -->
+    <string name="update_screen_title">Güncelleme</string>
+    <string name="update_current_version">Yüklü sürüm: %1$s (Kod: %2$d)</string>
+    <string name="update_available_title">Yeni güncelleme var</string>
+    <string name="update_action_button">Güncelle</string>
+    <string name="update_install_ready_button">Kurulumu Aç</string>
+    <string name="update_downloading_button">İndiriliyor…</string>
+    <string name="update_downloading_percent">İndiriliyor… %%%1$d</string>
+    <string name="update_external_hint">APK uygulama içinde indirilir ve Android kurulum ekranı açılır.</string>
+    <string name="update_download_failed">Güncelleme dosyası indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="update_install_failed">Kurulum ekranı açılamadı.</string>
+    <string name="update_permission_needed">Kuruluma devam etmek için \"Bilinmeyen uygulamaları yükle\" iznini açın.</string>
+    <string name="update_check_button">Güncellemeleri Denetle</string>
+    <string name="update_checking_label">Güncellemeler denetleniyor…</string>
+    <string name="update_up_to_date_title">Uygulamanız güncel</string>
+    <string name="update_offline_cached_title">İnternet yok — önbellekteki sürüm geçmişi gösteriliyor</string>
+    <string name="update_check_failed_title">Güncellemeler şu anda denetlenemedi</string>
+    <string name="update_status_idle">Denetlemek için butona dokunun.</string>
+    <string name="update_last_checked">Son kontrol: %1$s</string>
+    <string name="update_history_title">Sürüm Geçmişi</string>
+    <string name="update_history_empty">Henüz kaydedilmiş sürüm geçmişi yok. İnternete bağlanıp tekrar deneyin.</string>
+    <string name="update_version_label">Sürüm %1$s</string>
+    <string name="update_badge_installed">Yüklü</string>
+    <string name="update_badge_new">Yeni</string>
+    <string name="update_url_missing">İndirme bağlantısı henüz eklenmemiş.</string>
+    <string name="update_url_open_error">İndirme bağlantısı açılamadı.</string>
+</resources>
