@@ -100,7 +100,6 @@ fun onGoogleSignInClicked(
     val signInOption = GetSignInWithGoogleOption.Builder(clientId).build()
     val request = GetCredentialRequest.Builder()
         .addCredentialOption(signInOption)
-        .setPreferIdentityAssistedSignIn(false)
         .build()
 
     scope.launch {
