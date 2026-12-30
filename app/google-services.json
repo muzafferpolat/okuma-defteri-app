@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "729158918899-n0t3anch05vi491uh6kl265uagk09j5m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.okumadefteri.krtpxz",
+            "certificate_hash": "5a8e921f90d1690ff03ddba201551a307fc2fc72"
+          }
+        },
+        {
           "client_id": "729158918899-psioc50if3bni3nm1ho4da0uh70np38f.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
