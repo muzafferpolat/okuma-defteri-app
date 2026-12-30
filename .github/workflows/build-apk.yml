@@ -17,31 +17,51 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Generate debug.keystore if missing
+      - name: Decode persistent keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ ! -f debug.keystore ]; then
+          mkdir -p "$HOME/.android"
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$HOME/.android/debug.keystore"
+            cp "$HOME/.android/debug.keystore" debug.keystore
+          elif [ ! -f debug.keystore ]; then
             keytool -genkeypair \
               -keystore debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
+              -storepass "${KEYSTORE_PASSWORD:-android}" \
+              -alias "${KEY_ALIAS:-androiddebugkey}" \
+              -keypass "${KEY_PASSWORD:-android}" \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
+            cp debug.keystore "$HOME/.android/debug.keystore"
+          else
+            cp debug.keystore "$HOME/.android/debug.keystore"
           fi
 
-      - name: Print debug.keystore fingerprints
+      - name: Print keystore fingerprints
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           keytool -list -v \
-            -keystore debug.keystore \
-            -storepass android \
-            -alias androiddebugkey | grep -E "SHA1:|SHA256:"
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass "${KEYSTORE_PASSWORD:-android}" \
+            -alias "${KEY_ALIAS:-androiddebugkey}" | grep -E "SHA1:|SHA256:"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
+        env:
+          ORG_GRADLE_PROJECT_KEYSTORE_PATH: ${{ github.workspace }}/debug.keystore
+          ORG_GRADLE_PROJECT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK artifact
