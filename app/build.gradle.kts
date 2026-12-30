@@ -33,10 +33,12 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+      val envKeystorePath = System.getenv("ORG_GRADLE_PROJECT_KEYSTORE_PATH")
+      val keystoreFile = if (!envKeystorePath.isNullOrBlank()) file(envKeystorePath) else file("${rootDir}/debug.keystore")
+      storeFile = keystoreFile
+      storePassword = System.getenv("ORG_GRADLE_PROJECT_KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
+      keyAlias = System.getenv("ORG_GRADLE_PROJECT_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
+      keyPassword = System.getenv("ORG_GRADLE_PROJECT_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
     }
   }
 
