@@ -134,12 +134,12 @@ fun onGoogleSignInClicked(
             }
         } catch (e: GetCredentialCancellationException) {
             Log.w(TAG, "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
-            onAuthCancelled()
+            onAuthError("İptal/Reddetme: ${e.javaClass.simpleName} - ${e.message ?: "detay yok"}")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: context.getString(R.string.auth_failed))
+            onAuthError("${e.javaClass.simpleName}: ${e.localizedMessage ?: e.message ?: context.getString(R.string.auth_failed)}")
         }
     }
 }
