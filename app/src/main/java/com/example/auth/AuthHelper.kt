@@ -62,7 +62,8 @@ fun attemptAutoSignIn(
     }
     val clientId = try {
         context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        Log.e(TAG, "Missing default_web_client_id", e)
         onUnauthenticated()
         return
     }
@@ -90,7 +91,8 @@ fun attemptAutoSignIn(
             }
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.d(TAG, "Auto sign-in skipped: ${e.javaClass.simpleName} - ${e.message}")
             onUnauthenticated()
         }
     }
