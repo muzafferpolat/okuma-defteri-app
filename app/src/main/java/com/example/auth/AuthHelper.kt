@@ -12,6 +12,7 @@ import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
@@ -97,14 +98,22 @@ fun onGoogleSignInClicked(
         return
     }
 
+    val googleIdOption = GetGoogleIdOption.Builder()
+        .setFilterByAuthorizedAccounts(false)
+        .setServerClientId(clientId)
+        .setAutoSelectEnabled(false)
+        .build()
+
     val signInOption = GetSignInWithGoogleOption.Builder(clientId).build()
-    val request = GetCredentialRequest.Builder()
+
+    val combinedRequest = GetCredentialRequest.Builder()
+        .addCredentialOption(googleIdOption)
         .addCredentialOption(signInOption)
         .build()
 
     scope.launch {
         try {
-            if (signInWithCredentialRequest(activity, credentialManager, request)) {
+            if (signInWithCredentialRequest(activity, credentialManager, combinedRequest)) {
                 onAuthSuccess()
             } else {
                 onAuthError(context.getString(R.string.auth_failed))
@@ -112,7 +121,11 @@ fun onGoogleSignInClicked(
         } catch (e: GetCredentialCancellationException) {
             val detail = e.message?.takeIf { it.isNotBlank() } ?: "detay yok"
             Log.w(TAG, "Google Sign-In cancelled: $detail", e)
-            onAuthError("İptal/Reddetme (${e.javaClass.simpleName}): $detail")
+            if (detail.contains("Account reauth failed", ignoreCase = true)) {
+                onAuthError("Google hesabı doğrulanamadı ([16] Account reauth failed). Telefon Ayarlar > Google hesabından oturumu yenileyin veya diğer hesapla deneyin.")
+            } else {
+                onAuthError("İptal/Reddetme (${e.javaClass.simpleName}): $detail")
+            }
         } catch (e: NoCredentialException) {
             val causeMsg = e.cause?.message ?: e.message ?: "cause yok"
             Log.w(TAG, "NoCredentialException: $causeMsg", e)
