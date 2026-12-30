@@ -30,6 +30,14 @@
           }
         },
         {
+          "client_id": "729158918899-hhisjuv76ds86co0ju0rhp482dmo54h7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.okumadefteri.krtpxz",
+            "certificate_hash": "ff2fd3ac3948e235571b8d39d8bbd162cd5cf93b"
+          }
+        },
+        {
           "client_id": "729158918899-n0t3anch05vi491uh6kl265uagk09j5m.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -41,7 +49,8 @@
           "client_id": "729158918899-psioc50if3bni3nm1ho4da0uh70np38f.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aistudio.okumadefteri.krtpxz",
+            "package_name": "com.aistu
+dio.okumadefteri.krtpxz",
             "certificate_hash": "8e3bcd402125908fdcedff7adb66c468e6687c02"
           }
         },
