@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "729158918899-0eaajdivc8gk5b14k4nef9srq5jhi7m7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.okumadefteri.krtpxz",
+            "certificate_hash": "12e6d2dd73f952f73af046e1020004720e13fb70"
+          }
+        },
+        {
           "client_id": "729158918899-1khtnmfbgksnrdqnth3pf6edhnivmua8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -49,8 +57,7 @@
           "client_id": "729158918899-psioc50if3bni3nm1ho4da0uh70np38f.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aistu
-dio.okumadefteri.krtpxz",
+            "package_name": "com.aistudio.okumadefteri.krtpxz",
             "certificate_hash": "8e3bcd402125908fdcedff7adb66c468e6687c02"
           }
         },
