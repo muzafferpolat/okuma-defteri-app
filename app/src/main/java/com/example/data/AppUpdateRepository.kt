@@ -75,6 +75,8 @@ class AppUpdateRepository(context: Context) {
                 .apply()
 
             Result.success(CachedUpdateData(manifest = manifest, lastCheckedMillis = checkedAt))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         } finally {
