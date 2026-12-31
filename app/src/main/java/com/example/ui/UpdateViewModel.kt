@@ -68,8 +68,21 @@ class UpdateViewModel(
         }
     }
 
-    fun checkForUpdates() {
+    fun checkForUpdates(force: Boolean = true) {
         if (_uiState.value.isChecking || _uiState.value.isDownloading) return
+
+        val lastChecked = _uiState.value.lastCheckedMillis ?: 0L
+        val elapsedMillis = System.currentTimeMillis() - lastChecked
+        if (!force && lastChecked > 0L && elapsedMillis < ONE_DAY_MILLIS) {
+            _uiState.update {
+                it.copy(
+                    hasCheckedOnce = true,
+                    errorOccurred = false
+                )
+            }
+            return
+        }
+
         _uiState.update { it.copy(isChecking = true, errorOccurred = false) }
         viewModelScope.launch {
             val result = repository.fetchAndCacheLatest()
@@ -160,5 +173,9 @@ class UpdateViewModel(
                 }
             )
         }
+    }
+
+    private companion object {
+        const val ONE_DAY_MILLIS = 24L * 60L * 60L * 1000L
     }
 }
