@@ -24,44 +24,51 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          set -e
           mkdir -p "$HOME/.android"
+          STORE_PASS="${KEYSTORE_PASSWORD:-android}"
+          ALIAS_NAME="${KEY_ALIAS:-androiddebugkey}"
+          KEY_PASS="${KEY_PASSWORD:-android}"
+
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$HOME/.android/debug.keystore"
-            cp "$HOME/.android/debug.keystore" debug.keystore
-          elif [ ! -f debug.keystore ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > debug.keystore
+            cp debug.keystore "$HOME/.android/debug.keystore"
+          elif [ -f debug.keystore ]; then
+            cp debug.keystore "$HOME/.android/debug.keystore"
+          else
             keytool -genkeypair \
               -keystore debug.keystore \
-              -storepass "${KEYSTORE_PASSWORD:-android}" \
-              -alias "${KEY_ALIAS:-androiddebugkey}" \
-              -keypass "${KEY_PASSWORD:-android}" \
+              -storepass "$STORE_PASS" \
+              -alias "$ALIAS_NAME" \
+              -keypass "$KEY_PASS" \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US"
             cp debug.keystore "$HOME/.android/debug.keystore"
-          else
-            cp debug.keystore "$HOME/.android/debug.keystore"
           fi
 
+          echo "KEYSTORE_PATH=${GITHUB_WORKSPACE}/debug.keystore" >> "$GITHUB_ENV"
+          echo "STORE_PASS=${STORE_PASS}" >> "$GITHUB_ENV"
+          echo "ALIAS_NAME=${ALIAS_NAME}" >> "$GITHUB_ENV"
+          echo "KEY_PASS=${KEY_PASS}" >> "$GITHUB_ENV"
+
       - name: Print keystore fingerprints
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           keytool -list -v \
-            -keystore "$HOME/.android/debug.keystore" \
-            -storepass "${KEYSTORE_PASSWORD:-android}" \
-            -alias "${KEY_ALIAS:-androiddebugkey}" | grep -E "SHA1:|SHA256:"
+            -keystore "$KEYSTORE_PATH" \
+            -storepass "$STORE_PASS" \
+            -alias "$ALIAS_NAME" | grep -E "SHA1:|SHA256:"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build Debug APK
         env:
-          ORG_GRADLE_PROJECT_KEYSTORE_PATH: ${{ github.workspace }}/debug.keystore
-          ORG_GRADLE_PROJECT_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          ORG_GRADLE_PROJECT_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          ORG_GRADLE_PROJECT_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_KEYSTORE_PATH: ${{ env.KEYSTORE_PATH }}
+          ORG_GRADLE_PROJECT_KEYSTORE_PASSWORD: ${{ env.STORE_PASS }}
+          ORG_GRADLE_PROJECT_KEY_ALIAS: ${{ env.ALIAS_NAME }}
+          ORG_GRADLE_PROJECT_KEY_PASSWORD: ${{ env.KEY_PASS }}
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK artifact
