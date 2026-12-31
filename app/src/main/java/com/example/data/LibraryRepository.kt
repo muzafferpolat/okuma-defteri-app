@@ -204,23 +204,26 @@ class LibraryRepository(
             val uid = requireMatchingUser(userId)
             require(cleanName.length <= 100) { "Öğrenci adı en fazla 100 karakter olabilir." }
             val docRef = db.collection("users").document(uid)
-            val existing = docRef.get().await()
-            if (existing.exists()) {
+            try {
                 docRef.update(
                     mapOf(
                         "studentName" to cleanName,
                         "updatedAt" to FieldValue.serverTimestamp()
                     )
                 ).await()
-            } else {
-                docRef.set(
-                    mapOf(
-                        "userId" to uid,
-                        "studentName" to cleanName,
-                        "createdAt" to FieldValue.serverTimestamp(),
-                        "updatedAt" to FieldValue.serverTimestamp()
-                    )
-                ).await()
+            } catch (e: FirebaseFirestoreException) {
+                if (e.code == FirebaseFirestoreException.Code.NOT_FOUND) {
+                    docRef.set(
+                        mapOf(
+                            "userId" to uid,
+                            "studentName" to cleanName,
+                            "createdAt" to FieldValue.serverTimestamp(),
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
+                    ).await()
+                } else {
+                    throw e
+                }
             }
             Result.success(Unit)
         } catch (e: CancellationException) {
